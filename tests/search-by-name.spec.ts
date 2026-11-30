@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 
 test('MS-6: search by name returns only matching products', async ({ page }) => {
@@ -7,5 +7,9 @@ test('MS-6: search by name returns only matching products', async ({ page }) => 
   await home.goto();
   await home.searchFor('pliers');
 
-  await home.expectAllResultsContain('pliers');
+  const names = await home.getProductNames();
+  expect(names.length).toBeGreaterThan(0);
+  for (const name of names) {
+    expect(name.toLowerCase()).toContain('pliers');
+  }
 });

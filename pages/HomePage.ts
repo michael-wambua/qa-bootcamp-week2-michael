@@ -26,12 +26,8 @@ export class HomePage {
     await searchResponse;
   }
 
-  async expectAllResultsContain(term: string) {
+  async getProductNames(): Promise<string[]> {
     await expect(this.productNames.first()).toBeVisible();
-    const names = await this.productNames.allTextContents();
-    expect(names.length).toBeGreaterThan(0);
-    for (const name of names) {
-      expect(name.toLowerCase()).toContain(term.toLowerCase());
-    }
+    return this.productNames.allTextContents();
   }
 }

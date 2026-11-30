@@ -11,4 +11,6 @@ test('GET /products returns 200 and a product list', async ({ request }) => {
   expect(Array.isArray(body.data)).toBe(true);
   expect(body.data.length).toBeGreaterThan(0);
   expect(body.data[0]).toHaveProperty('name');
+  expect(typeof body.data[0].name).toBe('string');
+  expect(body.data[0].name.length).toBeGreaterThan(0);
 });
