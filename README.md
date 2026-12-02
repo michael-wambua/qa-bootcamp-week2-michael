@@ -67,10 +67,14 @@ npx playwright test tests/c3-sort-by-price.spec.ts tests/c4-add-to-cart.spec.ts 
 
 **Cases chosen:** C3 Sort by price (UI) and C4 Add to a cart (API).
 
-- **C3** meets the UI gate. It reads every price on page 1 and checks the list is in ascending order, so a broken sort would fail it. It checks page 1 only.
+- **C3** meets the UI gate. It waits for the first price to change after sorting, so it can't pass on the unsorted list. It then reads every price on page 1 and checks the list is in ascending order, so a broken sort would fail it. It checks page 1 only. A next step is to also check the last page.
 - **C4** meets the API gate. It fetches a product id, creates a cart, adds the product, reads the cart back and checks the product is in it. It deletes the cart in a `finally` block, so cleanup runs even if an assertion fails.
 
-**Cases left out:** C1 (already automated on Day 7), C2 (page 1 trap, too risky for the time), C5 (creates no data, so it can't be the API case), C6 (C4 covers more).
+**Cases left out:**
+- **C1:** reliable and worth automating, but it adds little over the search tests I already have (`search-pliers.spec.ts`, `search-by-name.spec.ts`). C3 covers sort, which had no test yet, so it gives more value.
+- **C2:** the page 1 trap makes the assertion easy to get wrong, so it was too risky for the time I had.
+- **C5:** creates no data, so it can't be the API case.
+- **C6:** C4 covers more.
 
 **Broken run:** C3 was broken on purpose by choosing "Price (High - Low)" while asserting ascending prices. The trace showed `Expected: true, Received: false` after a 5000ms timeout, the High-Low option in the source, descending prices in the snapshot and a 200 from the products request. Classified as a test problem. The test was then restored and passes.
 
@@ -80,7 +84,7 @@ npx playwright test tests/c3-sort-by-price.spec.ts tests/c4-add-to-cart.spec.ts 
 
 | Version | Result (20 runs, retries off) |
 | --- | --- |
-| `flaky-unfixed.spec.ts` (fixed 500ms wait, plain check) | 9 passed, 11 failed (an earlier run: 12 passed, 8 failed) |
+| `flaky-unfixed.spec.ts` (fixed 500ms wait, plain check) | 9 passed, 11 failed |
 | `flaky-fixed.spec.ts` (`toHaveText` waits for the condition) | 20 passed, 0 failed |
 
 Every failure had the same message: `Expected: "Saved"`, `Received: ""`.
