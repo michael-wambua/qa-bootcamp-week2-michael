@@ -46,5 +46,7 @@ test.describe('Cart API', () => {
   test('non-existent cart id returns 404', async ({ request }) => {
     const res = await request.get(`${API}/carts/does-not-exist-000`);
     expect(res.status()).toBe(404);
+    const body = await res.json();
+    expect(body.message).toBe('Requested item not found');
   });
 });
