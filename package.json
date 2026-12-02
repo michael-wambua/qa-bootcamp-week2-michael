@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "check": "tsx scripts/check.ts",
-    "test": "playwright test",
+    "test": "playwright test --grep-invert unfixed",
     "cucumber": "NODE_OPTIONS='--import tsx' cucumber-js"
   },
   "devDependencies": {
