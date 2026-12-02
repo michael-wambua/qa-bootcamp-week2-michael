@@ -18,7 +18,9 @@ export class ProductsPage {
   }
 
   async sortBy(label: string) {
+    const before = await this.prices.first().textContent();
     await this.sort.selectOption({ label });
+    await expect(this.prices.first()).not.toHaveText(before ?? '');
   }
 
   async priceValues(): Promise<number[]> {
